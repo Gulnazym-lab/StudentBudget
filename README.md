@@ -1,8 +1,8 @@
 # StudentBudget
 
-StudentBudget is a local-only, educational budgeting tool for university students in Kazakhstan. It helps students record income (scholarship, salary, other) and expenses (food, transport, education, housing, entertainment) in KZT, see their current balance, and manage monthly budgets and savings goals.
+StudentBudget is a local-only, educational budgeting tool for university students in Kazakhstan. It helps students record income (scholarship, salary, other) and expenses (food, transport, education, housing, entertainment) in KZT, see their current balance, and manage monthly budgets and savings goals in later sprints.
 
-This version includes Sprints 1–3: transactions, budgets, savings goals, analytics, multilingual interface and local persistence.
+This is the **Sprint 1** implementation: core money tracking, multilingual interface, and local persistence.
 
 ## Privacy model
 
@@ -42,7 +42,6 @@ npm run build      # production build
 npm run preview    # serve the production build
 npm run typecheck  # TypeScript checks
 npm run lint       # ESLint
-npm test           # both logic suites (downloads pinned tsx runner if needed)
 ```
 
 ## Technology

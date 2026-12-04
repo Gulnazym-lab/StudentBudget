@@ -5,7 +5,7 @@ import BudgetForm from '../components/BudgetForm';
 import Modal from '../components/Modal';
 import { useI18n } from '../i18n';
 import { spentForCategoryInMonth } from '../logic/budget';
-import { currentMonthKey, formatMonth } from '../logic/balance';
+import { currentMonthKey } from '../logic/balance';
 import type { Budget, Language, Transaction } from '../types';
 
 interface MonthlyBudgetProps {
@@ -16,13 +16,13 @@ interface MonthlyBudgetProps {
   onDeleteBudget: (budget: Budget) => void;
 }
 
-function monthOptions(language: Language): { value: string; label: string }[] {
+function monthOptions(): { value: string; label: string }[] {
   const options: { value: string; label: string }[] = [];
   const now = new Date();
   for (let offset = 0; offset < 12; offset += 1) {
     const d = new Date(now.getFullYear(), now.getMonth() - offset, 1);
     const value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-    const label = formatMonth(value, language);
+    const label = d.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
     options.push({ value, label });
   }
   return options;
@@ -40,7 +40,7 @@ export default function MonthlyBudget({
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Budget | null>(null);
   const [deleting, setDeleting] = useState<Budget | null>(null);
-  const options = useMemo(() => monthOptions(language), [language]);
+  const options = useMemo(() => monthOptions(), []);
 
   const monthBudgets = budgets.filter((b) => b.month === month);
 

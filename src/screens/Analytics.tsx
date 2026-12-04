@@ -8,7 +8,7 @@ import {
   incomeExpensesByMonth,
   monthKeyOf,
 } from '../logic/analytics';
-import { formatKzt, formatMonth } from '../logic/balance';
+import { formatKzt } from '../logic/balance';
 import type { Language, Transaction } from '../types';
 
 interface AnalyticsProps {
@@ -41,7 +41,16 @@ export default function Analytics({ transactions, language }: AnalyticsProps) {
   const maxMonthly = Math.max(...monthly.map((p) => Math.max(p.income, p.expenses)), 1);
   const totalCategoryExpenses = slices.reduce((sum, s) => sum + s.amount, 0);
 
-  const monthText = (key: string): string => formatMonth(key, language, 'short');
+  const monthText = (key: string): string => {
+    try {
+      return new Date(`${key}-01T00:00:00`).toLocaleDateString(
+        language === 'ru' ? 'ru-RU' : language === 'kk' ? 'kk-KZ' : 'en-US',
+        { month: 'short', year: 'numeric' }
+      );
+    } catch {
+      return key;
+    }
+  };
 
   const toggleButton = (view: 'chart' | 'table', setView: (v: 'chart' | 'table') => void, tableKey: TranslationKey, chartKey: TranslationKey) => (
     <button

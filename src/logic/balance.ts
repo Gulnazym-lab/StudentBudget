@@ -52,31 +52,24 @@ export function formatKzt(amount: number, language: string): string {
   }
 }
 
-const KK_MONTHS = ['қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым', 'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан'];
-
-export function formatMonth(key: string, language: string, style: 'short' | 'long' = 'long'): string {
-  const [year, month] = key.split('-').map(Number);
-  if (!year || month < 1 || month > 12 || !month) return key;
-  if (language === 'kk') return `${year} ж. ${KK_MONTHS[month - 1]}`;
-  return new Date(year, month - 1, 1).toLocaleDateString(language === 'ru' ? 'ru-RU' : 'en-US', { month: style, year: 'numeric' });
-}
-
 export function formatDate(isoDate: string, language: string): string {
-  if (language === 'kk') {
-    const [year, month, day] = isoDate.split('-').map(Number);
-    if (!year || !day || !month || month > 12 || month < 1) return isoDate;
-    return `${year} жылғы ${day} ${KK_MONTHS[month - 1]}`;
-  }
-  const locale = language === 'ru' ? 'ru-RU' : 'en-US';
-  try {
-    return new Date(`${isoDate}T00:00:00`).toLocaleDateString(locale, {
-      day: '2-digit',
-      month: 'short',
-      year: 'numeric',
-    });
-  } catch {
-    return isoDate;
-  }
+  // Manual month names instead of Intl: some browsers render the Kazakh
+  // (kk-KZ) month via numeric placeholders like "2027 M01 10". Custom
+  // formatting gives correct, consistent output in every browser.
+  const months: Record<string, string[]> = {
+    en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    ru: ['янв.', 'февр.', 'мар.', 'апр.', 'мая', 'июн.', 'июл.', 'авг.', 'сент.', 'окт.', 'нояб.', 'дек.'],
+    kk: ['қаң.', 'ақп.', 'нау.', 'сәу.', 'мам.', 'мау.', 'шіл.', 'там.', 'қыр.', 'қаз.', 'қар.', 'жел.'],
+  };
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate);
+  if (!match) return isoDate;
+  const [, year, monthStr, day] = match;
+  const monthIndex = Number(monthStr) - 1;
+  const list = months[language] ?? months.en;
+  const monthName = list[monthIndex] ?? monthStr;
+  if (language === 'en') return `${monthName} ${Number(day)}, ${year}`;
+  if (language === 'ru') return `${Number(day)} ${monthName} ${year} г.`;
+  return `${Number(day)} ${monthName} ${year} ж.`;
 }
 
 export function appSummary(data: AppData) {

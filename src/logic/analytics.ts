@@ -11,10 +11,6 @@ export interface CategorySlice {
   amount: number;
 }
 
-function monthLabelKey(month: string): string {
-  return month;
-}
-
 function shiftMonth(base: Date, offset: number): Date {
   return new Date(base.getFullYear(), base.getMonth() + offset, 1);
 }
@@ -61,5 +57,3 @@ export function analyticsHasData(points: MonthPoint[], slices: CategorySlice[]):
   const monthlyHasAny = points.some((p) => p.income > 0 || p.expenses > 0);
   return monthlyHasAny || slices.length > 0;
 }
-
-export { monthLabelKey };

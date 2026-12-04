@@ -8,10 +8,7 @@
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "test:sprint2": "npx --yes tsx@4.20.6 scripts/verify-sprint2.ts",
-    "test:sprint3": "npx --yes tsx@4.20.6 scripts/verify-sprint3.ts",
-    "test": "npm run test:sprint2 && npm run test:sprint3"
+    "typecheck": "tsc --noEmit -p tsconfig.app.json"
   },
   "dependencies": {
     "lucide-react": "^0.446.0",

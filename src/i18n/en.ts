@@ -216,7 +216,7 @@ const en = {
   'settings.deleteAll': 'Delete all data',
   'settings.deleteAllConfirmTitle': 'Delete all data?',
   'settings.deleteAllConfirmText':
-    'This permanently removes all transactions stored in this browser. This cannot be undone.',
+    'This permanently removes all transactions, budgets, and goals stored in this browser. This cannot be undone.',
   'settings.deleteAllPrompt': 'Type DELETE to remove all data permanently.',
   'settings.deleteAllPlaceholder': 'Type DELETE',
   'settings.deleteAllButton': 'Delete everything',

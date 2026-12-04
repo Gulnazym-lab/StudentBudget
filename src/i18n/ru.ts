@@ -109,6 +109,15 @@ const ru = {
   'budget.errorDuplicate': 'Лимит для этой категории и месяца уже существует.',
   'budget.percentUsed': 'Использовано {percent}%',
 
+  // Filters (FR-14)
+  'filters.typeAll': 'Тип: все',
+  'filters.categoryAll': 'Категория: все',
+  'filters.from': 'С',
+  'filters.to': 'По',
+  'filters.dateRange': 'Диапазон дат',
+  'filters.reset': 'Сбросить фильтры',
+  'filters.apply': 'Применить',
+
   // Savings goals (FR-10, FR-11)
   'goals.title': 'Цели накоплений',
   'goals.add': 'Новая цель',
@@ -204,7 +213,7 @@ const ru = {
   'settings.deleteAll': 'Удалить все данные',
   'settings.deleteAllConfirmTitle': 'Удалить все данные?',
   'settings.deleteAllConfirmText':
-    'Это безвозвратно удалит все операции, сохранённые в этом браузере. Действие нельзя отменить.',
+    'Это безвозвратно удалит все операции, лимиты и цели, сохранённые в этом браузере. Действие нельзя отменить.',
   'settings.deleteAllPrompt': 'Введите DELETE, чтобы удалить все данные безвозвратно.',
   'settings.deleteAllPlaceholder': 'Введите DELETE',
   'settings.deleteAllButton': 'Удалить всё',
@@ -212,13 +221,6 @@ const ru = {
   'settings.deleted': 'Все данные удалены.',
   'settings.aboutData': 'Ваши данные',
   'settings.dataSummary': 'Операций в этом браузере: {count}.',
-  'filters.typeAll': 'Тип: все',
-  'filters.categoryAll': 'Категория: все',
-  'filters.from': 'С',
-  'filters.to': 'По',
-  'filters.dateRange': 'Диапазон дат',
-  'filters.reset': 'Сбросить фильтры',
-  'filters.apply': 'Применить',
 };
 
 export type RuTranslationKey = keyof typeof ru;

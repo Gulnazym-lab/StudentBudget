@@ -214,7 +214,7 @@ const kk = {
   'settings.deleteAll': 'Барлық деректерді жою',
   'settings.deleteAllConfirmTitle': 'Барлық деректерді жою керек пе?',
   'settings.deleteAllConfirmText':
-    'Бұл осы браузерде сақталған барлық операцияларды біржолата жояды. Әрекетті болдырмауға болмайды.',
+    'Бұл осы браузерде сақталған барлық операцияларды, шектеулер мен мақсаттарды біржолата жояды. Әрекетті болдырмауға болмайды.',
   'settings.deleteAllPrompt': 'Барлық деректерді біржола жою үшін DELETE деп жазыңыз.',
   'settings.deleteAllPlaceholder': 'DELETE деп жазыңыз',
   'settings.deleteAllButton': 'Барлығын жою',
